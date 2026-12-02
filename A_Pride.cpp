@@ -115,11 +115,46 @@ void init_prime_factors(int N = 200000) {
 
 // -------- Solve --------
 void solve() {
-    
+    ll n;
+    cin>>n;
+    vll vec(n);
+    vin (vec,n);
+    ll g=0;
+    ll c=0;
+    rep(i,0,n){
+        g=gcd(g,vec[i]);
+        c+=(vec[i]==1);
+    }
+    if(g!=1){
+        prt(-1);
+        return;
+    }
+    ll ans=n;
+    rep(i,0,n-1){
+        if(gcd(vec[i],vec[i+1])==1){
+            prt(n-c);
+            return;
+        }
+    }
+    if(c==n){
+        prt(0);
+        return;
+    }
+    ll ad=INT_MAX;
+    rep(i,0,n-1){
+        ll v=gcd(vec[i],vec[i+1]);
+        rev(j,i-1,0){
+            if(gcd(v,vec[j])==1){
+                ad=min(ad,i-j);
+            }
+        }
+    }
+    //out<<ad<<endl;
+    prt(n-c+ad);
 }
 
 int main() {
     fast_io;
-    tc solve();
+     solve();
     return 0;
 }

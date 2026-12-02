@@ -129,23 +129,27 @@ int lca(int u, int v) {
     }
     return up[u][0];
 }
-ll fun(ll n){
-    ll s=0;
-    for(ll i=1;i*i<=n;i++){
-        if((n%i)!=0) continue;
-        s=(s+i)%MOD;
-        ll v=n/i;
-        if(i!=v) s=(s+v)%MOD;
-    }
-    return s;
+ll fun(ll n) {
+    return (n % MOD) * ((n + 1) % MOD) % MOD
+           * modinv(2) % MOD;
 }
 // -------- Solve --------
 void solve() {
     ll n;
     cin>>n;
     ll ts=0;
-    rep(i,1,n+1){
-        ts=(ts+fun(i))%MOD;
+    ll val=1;
+    while (val<=n)
+    {
+        ll l=val;
+        ll q=n/val;
+        ll r=n/q;
+        val=r+1;
+        ll v1=fun(l-1);
+        ll v2=fun(r);
+        ll diff = (v2 - v1 + MOD) % MOD;
+ts = (ts + q % MOD * diff % MOD) % MOD;
+       // cout<<l<<" "<<r<<" "<<len<<" "<<q<<" "<<ts<<endl;
     }
     prt(ts);
 }

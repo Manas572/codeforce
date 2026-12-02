@@ -1,51 +1,35 @@
 #include <bits/stdc++.h>
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+using namespace std;
+using namespace __gnu_pbds;
+
 #define fast_io ios::sync_with_stdio(false); cin.tie(nullptr);
 #define prt(x) cout << x << '\n'
 #define ll long long
 #define tc ll t; cin >> t; while(t--)
 #define vin(v, n) for (ll i = 0; i < n; ++i) cin >> v[i]
 #define vout(v) for (auto &x : v) cout << x << ' '; cout << '\n'
-#define pb push_back
 #define all(x) x.begin(), x.end()
 #define stv(v) sort(v.begin(), v.end())
 #define rep(i, a, l) for (ll i = a; i < l; ++i)
 #define rev(i, a, l) for (ll i = a; i >= l; --i)
 #define chmin(a, l) (a = std::min(a, l))
 #define chmax(a, l) (a = std::max(a, l))
-#define YES cout << "YES\n"
-#define NO cout << "NO\n"
-#define vmin(v) (*min_element(v.begin(), v.end()))
-#define vmax(v) (*max_element(v.begin(), v.end()))
-#define INF 1e18
+#define INF 4e18
 #define MOD 1000000007
 #define MAXN 1000000
 
-using namespace std;
-
 typedef vector<ll> vll;
-
-
 typedef pair<ll,ll> pll;
-
-
 typedef vector<pll> vpll;
 
+// -------- PBDS --------
+template <typename T>
+using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
 
-// -------- Custom gcd + lcm --------
-ll gcdll(ll a, ll b) {
-    a = llabs(a);
-    b = llabs(b);
-    while (b != 0) {
-        ll r = a % b;
-        a = b;
-        b = r;
-    }
-    return a;
-}
-
-ll lcm(ll a, ll b) {
-    return a / gcdll(a, b) * b;
-}
+template <typename T>
+using ordered_multiset = tree<T, null_type, less_equal<T>, rb_tree_tag, tree_order_statistics_node_update>;
 
 // -------- Binary Exponentiation --------
 ll modpow(ll a, ll e, ll m = MOD) {
@@ -59,26 +43,9 @@ ll modpow(ll a, ll e, ll m = MOD) {
     return res;
 }
 
-// -------- Fermat Little Theorem (mod inverse) --------
+// -------- Modular Inverse --------
 ll modinv(ll a, ll m = MOD) {
     return modpow(a, m - 2, m);
-}
-
-// -------- Number of Divisors --------
-ll countDivisors(ll n) {
-    ll ans = 1;
-    for (ll i = 2; i * i <= n; ++i) {
-        if (n % i == 0) {
-            ll cnt = 0;
-            while (n % i == 0) {
-                n /= i;
-                cnt++;
-            }
-            ans *= (cnt + 1);
-        }
-    }
-    if (n > 1) ans *= 2;
-    return ans;
 }
 
 // -------- Combinatorics --------
@@ -100,43 +67,34 @@ ll nCr(int n, int r) {
     return fact[n] * invfact[r] % MOD * invfact[n - r] % MOD;
 }
 
-// -------- Prime Factor Sieve --------
-vector<vector<int>> pf;
-
-void init_prime_factors(int N = 200000) {
-    pf.assign(N + 1, {});
-    for (int i = 2; i <= N; i++) {
-        if (pf[i].empty()) {
-            for (int j = i; j <= N; j += i)
-                pf[j].push_back(i);
-        }
-    }
-}
-
 // -------- Solve --------
 void solve() {
     ll n;
     cin>>n;
-    vll vec;
-    vec.pb(1);
-    ll s=2;
-    while(s<n){
-        vec.pb(s);
-        s=s*2;
+    vll fac;
+    ll v=1;
+    rep(i,2,15){
+        v=v*i;
+        if(i>2) fac.push_back(v);
     }
-    s=6;
-    ll i=4;
-    while(s<n){
-        vec.pb(s);
-        s=s*i;
-        i++;
+    ll ans=__builtin_popcountll(n);
+    for(int m=0;m<(1<<fac.size());m++){
+        ll s=0;
+        for(int j=0;j<fac.size();j++){
+            if(m&(1<<j)){
+                s+=fac[j];
+            }
+        }
+        if(s<=n){
+            ans=min(ans,(ll)(__builtin_popcountll(m)+__builtin_popcountll(n-s)));
+        }
     }
-    stv(vec);
-    vout(vec);
+    prt(ans);
 }
 
 int main() {
     fast_io;
+    // init_combinatorics();
     tc solve();
     return 0;
 }
