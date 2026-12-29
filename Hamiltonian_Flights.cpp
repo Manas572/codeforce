@@ -66,7 +66,7 @@ ll nCr(int n, int r) {
     if (r < 0 || r > n) return 0;
     return fact[n] * invfact[r] % MOD * invfact[n - r] % MOD;
 }
-void fun(unordered_map<ll,vll>& umap,ll node,ll mask,vector<vll>& dp){
+void fun(vector<vll>& umap,ll node,ll mask,vector<vll>& dp){
     for(auto nei:umap[node]){
         if(mask&(1<<nei)) continue;
         ll nm=(1<<nei)|mask;
@@ -77,7 +77,7 @@ void fun(unordered_map<ll,vll>& umap,ll node,ll mask,vector<vll>& dp){
 void solve() {
     ll n,m;
     cin>>n>>m;
-    unordered_map<ll,vll> umap;
+    vector<vll> umap(n);
     rep(i,0,m){
         ll x,y;
         cin>>x>>y;
@@ -94,7 +94,6 @@ void solve() {
         fun(umap, node, mask, dp);
     }
 }
-    
 prt(dp[sz-1][n-1]);
 }
 
